@@ -2,9 +2,7 @@
 
 A Terraform provider for mild chaos. Make punk band names. Trash a system (briefly).
 
-Works like [`random_pet`](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/pet).
-
-Inspired by this [Bluesky thread](https://bsky.app/profile/phinze.com/post/3mim46dskks26)
+Works like [`random_pet`](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/pet). Inspired by this [Bluesky thread](https://bsky.app/profile/phinze.com/post/3mim46dskks26).
 
 ## Resources
 
