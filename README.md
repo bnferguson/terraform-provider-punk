@@ -8,7 +8,7 @@ Works like [`random_pet`](https://registry.terraform.io/providers/hashicorp/rand
 
 ### `punk_band`
 
-Makes a random punk band name. Drop it in where you use `random_pet` — same shape, meaner words.
+Makes a random punk band name. Drop it in where you use `random_pet`.
 
 ```hcl
 resource "punk_band" "my_band" {}
