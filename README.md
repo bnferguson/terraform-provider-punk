@@ -110,7 +110,7 @@ make lint     # run golangci-lint
 │   └── planmodifiers/              # Keepers plan modifier
 ├── examples/resources/             # Example configs
 ├── Makefile                        # Build targets
-└── .mise.toml                      # Tool versions
+└── .tool-versions                  # Tool versions
 ```
 
 ## Contributing
