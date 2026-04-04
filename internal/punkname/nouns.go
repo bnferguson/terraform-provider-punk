@@ -1,7 +1,6 @@
 package punkname
 
 // nouns are the anchors — violence, decay, machinery, and dread.
-// A good punk band name ends with a noun that hits like a power chord.
 var nouns = []string{
 	// violence / death
 	"death", "funeral", "coffin", "eulogy", "requiem",
