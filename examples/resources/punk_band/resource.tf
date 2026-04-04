@@ -1,33 +1,33 @@
 # Default: 3-word band name like "immediate-principled-death"
-resource "punkband_name" "my_band" {}
+resource "punk_band" "my_band" {}
 
 output "band_name" {
-  value = punkband_name.my_band.id
+  value = punk_band.my_band.id
 }
 
 # Two-word band name like "terminal-meltdown"
-resource "punkband_name" "short" {
+resource "punk_band" "short" {
   length = 2
 }
 
 # Underscore separated: "casually_hostile_cremation"
-resource "punkband_name" "underscored" {
+resource "punk_band" "underscored" {
   separator = "_"
 }
 
 # With a prefix: "the-systematic-collapse"
-resource "punkband_name" "the_band" {
+resource "punk_band" "the_band" {
   prefix = "the"
   length = 2
 }
 
 # Epic 4-word name: "permanently-catastrophic-terminal-void"
-resource "punkband_name" "epic" {
+resource "punk_band" "epic" {
   length = 4
 }
 
 # Recreates when the version changes
-resource "punkband_name" "versioned" {
+resource "punk_band" "versioned" {
   keepers = {
     version = "1.0.0"
   }

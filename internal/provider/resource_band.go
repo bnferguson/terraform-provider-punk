@@ -13,17 +13,17 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/bnferguson/terraform-provider-punkband/internal/planmodifiers"
-	"github.com/bnferguson/terraform-provider-punkband/internal/punkname"
+	"github.com/bnferguson/terraform-provider-punk/internal/planmodifiers"
+	"github.com/bnferguson/terraform-provider-punk/internal/punkname"
 )
 
 var (
-	_ resource.Resource = (*nameResource)(nil)
+	_ resource.Resource = (*bandResource)(nil)
 )
 
-type nameResource struct{}
+type bandResource struct{}
 
-type nameModel struct {
+type bandModel struct {
 	ID        types.String `tfsdk:"id"`
 	Keepers   types.Map    `tfsdk:"keepers"`
 	Length    types.Int64  `tfsdk:"length"`
@@ -31,15 +31,15 @@ type nameModel struct {
 	Separator types.String `tfsdk:"separator"`
 }
 
-func NewNameResource() resource.Resource {
-	return &nameResource{}
+func NewBandResource() resource.Resource {
+	return &bandResource{}
 }
 
-func (r *nameResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_name"
+func (r *bandResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_band"
 }
 
-func (r *nameResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
+func (r *bandResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Generates a random punk band name from curated word lists.",
 		Attributes: map[string]schema.Attribute{
@@ -87,8 +87,8 @@ func (r *nameResource) Schema(_ context.Context, _ resource.SchemaRequest, resp 
 	}
 }
 
-func (r *nameResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
-	var plan nameModel
+func (r *bandResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	var plan bandModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -107,11 +107,11 @@ func (r *nameResource) Create(ctx context.Context, req resource.CreateRequest, r
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 }
 
-func (r *nameResource) Read(_ context.Context, _ resource.ReadRequest, _ *resource.ReadResponse) {
+func (r *bandResource) Read(_ context.Context, _ resource.ReadRequest, _ *resource.ReadResponse) {
 }
 
-func (r *nameResource) Update(_ context.Context, _ resource.UpdateRequest, _ *resource.UpdateResponse) {
+func (r *bandResource) Update(_ context.Context, _ resource.UpdateRequest, _ *resource.UpdateResponse) {
 }
 
-func (r *nameResource) Delete(_ context.Context, _ resource.DeleteRequest, _ *resource.DeleteResponse) {
+func (r *bandResource) Delete(_ context.Context, _ resource.DeleteRequest, _ *resource.DeleteResponse) {
 }

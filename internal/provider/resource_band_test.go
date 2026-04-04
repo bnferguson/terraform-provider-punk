@@ -14,29 +14,29 @@ import (
 
 func protoV5ProviderFactories() map[string]func() (tfprotov5.ProviderServer, error) {
 	return map[string]func() (tfprotov5.ProviderServer, error){
-		"punkband": providerserver.NewProtocol5WithError(New()),
+		"punk": providerserver.NewProtocol5WithError(New()),
 	}
 }
 
 // word matches a lowercase word (letters only, at least 2 chars).
 var word = `[a-z]{2,}`
 
-func TestAccPunkbandName_Defaults(t *testing.T) {
+func TestAccPunkBandName_Defaults(t *testing.T) {
 	resource.UnitTest(t, resource.TestCase{
 		ProtoV5ProviderFactories: protoV5ProviderFactories(),
 		Steps: []resource.TestStep{
 			{
-				Config: `resource "punkband_name" "test" {}`,
+				Config: `resource "punk_band" "test" {}`,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue("punkband_name.test",
+					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("id"),
 						knownvalue.StringRegexp(regexp.MustCompile(`^`+word+`-`+word+`-`+word+`$`)),
 					),
-					statecheck.ExpectKnownValue("punkband_name.test",
+					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("length"),
 						knownvalue.Int64Exact(3),
 					),
-					statecheck.ExpectKnownValue("punkband_name.test",
+					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("separator"),
 						knownvalue.StringExact("-"),
 					),
@@ -46,14 +46,14 @@ func TestAccPunkbandName_Defaults(t *testing.T) {
 	})
 }
 
-func TestAccPunkbandName_TwoWords(t *testing.T) {
+func TestAccPunkBandName_TwoWords(t *testing.T) {
 	resource.UnitTest(t, resource.TestCase{
 		ProtoV5ProviderFactories: protoV5ProviderFactories(),
 		Steps: []resource.TestStep{
 			{
-				Config: `resource "punkband_name" "test" { length = 2 }`,
+				Config: `resource "punk_band" "test" { length = 2 }`,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue("punkband_name.test",
+					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("id"),
 						knownvalue.StringRegexp(regexp.MustCompile(`^`+word+`-`+word+`$`)),
 					),
@@ -63,14 +63,14 @@ func TestAccPunkbandName_TwoWords(t *testing.T) {
 	})
 }
 
-func TestAccPunkbandName_CustomSeparator(t *testing.T) {
+func TestAccPunkBandName_CustomSeparator(t *testing.T) {
 	resource.UnitTest(t, resource.TestCase{
 		ProtoV5ProviderFactories: protoV5ProviderFactories(),
 		Steps: []resource.TestStep{
 			{
-				Config: `resource "punkband_name" "test" { separator = "_" }`,
+				Config: `resource "punk_band" "test" { separator = "_" }`,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue("punkband_name.test",
+					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("id"),
 						knownvalue.StringRegexp(regexp.MustCompile(`^`+word+`_`+word+`_`+word+`$`)),
 					),
@@ -80,18 +80,18 @@ func TestAccPunkbandName_CustomSeparator(t *testing.T) {
 	})
 }
 
-func TestAccPunkbandName_WithPrefix(t *testing.T) {
+func TestAccPunkBandName_WithPrefix(t *testing.T) {
 	resource.UnitTest(t, resource.TestCase{
 		ProtoV5ProviderFactories: protoV5ProviderFactories(),
 		Steps: []resource.TestStep{
 			{
 				Config: `
-resource "punkband_name" "test" {
+resource "punk_band" "test" {
   prefix = "the"
   length = 2
 }`,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue("punkband_name.test",
+					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("id"),
 						knownvalue.StringRegexp(regexp.MustCompile(`^the-`+word+`-`+word+`$`)),
 					),
@@ -101,14 +101,14 @@ resource "punkband_name" "test" {
 	})
 }
 
-func TestAccPunkbandName_SingleWord(t *testing.T) {
+func TestAccPunkBandName_SingleWord(t *testing.T) {
 	resource.UnitTest(t, resource.TestCase{
 		ProtoV5ProviderFactories: protoV5ProviderFactories(),
 		Steps: []resource.TestStep{
 			{
-				Config: `resource "punkband_name" "test" { length = 1 }`,
+				Config: `resource "punk_band" "test" { length = 1 }`,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue("punkband_name.test",
+					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("id"),
 						knownvalue.StringRegexp(regexp.MustCompile(`^`+word+`$`)),
 					),
@@ -118,14 +118,14 @@ func TestAccPunkbandName_SingleWord(t *testing.T) {
 	})
 }
 
-func TestAccPunkbandName_FourWords(t *testing.T) {
+func TestAccPunkBandName_FourWords(t *testing.T) {
 	resource.UnitTest(t, resource.TestCase{
 		ProtoV5ProviderFactories: protoV5ProviderFactories(),
 		Steps: []resource.TestStep{
 			{
-				Config: `resource "punkband_name" "test" { length = 4 }`,
+				Config: `resource "punk_band" "test" { length = 4 }`,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue("punkband_name.test",
+					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("id"),
 						knownvalue.StringRegexp(regexp.MustCompile(`^`+word+`-`+word+`-`+word+`-`+word+`$`)),
 					),

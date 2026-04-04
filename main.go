@@ -7,7 +7,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 
-	"github.com/bnferguson/terraform-provider-punkband/internal/provider"
+	"github.com/bnferguson/terraform-provider-punk/internal/provider"
 )
 
 func main() {
@@ -16,7 +16,7 @@ func main() {
 	flag.Parse()
 
 	err := providerserver.Serve(context.Background(), provider.New, providerserver.ServeOpts{
-		Address:         "registry.terraform.io/bnferguson/punkband",
+		Address:         "registry.terraform.io/bnferguson/punk",
 		Debug:           debug,
 		ProtocolVersion: 5,
 	})

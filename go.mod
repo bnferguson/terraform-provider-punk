@@ -1,4 +1,4 @@
-module github.com/bnferguson/terraform-provider-punkband
+module github.com/bnferguson/terraform-provider-punk
 
 go 1.23.0
 
