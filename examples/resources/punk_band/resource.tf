@@ -21,8 +21,8 @@ resource "punk_band" "the_band" {
   length = 2
 }
 
-# Epic 4-word name: "permanently-catastrophic-terminal-void"
-resource "punk_band" "epic" {
+# Wordy 4-word name: "permanently-catastrophic-terminal-void"
+resource "punk_band" "wordy" {
   length = 4
 }
 

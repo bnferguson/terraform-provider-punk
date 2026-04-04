@@ -31,6 +31,7 @@ func (p *punkProvider) Configure(_ context.Context, _ provider.ConfigureRequest,
 func (p *punkProvider) Resources(_ context.Context) []func() resource.Resource {
 	return []func() resource.Resource{
 		NewBandResource,
+		NewTrashResource,
 	}
 }
 
