@@ -31,7 +31,7 @@ var adjectives = []string{
 	"orphaned", "abandoned", "forsaken", "desolate", "barren",
 	"hollow", "void", "sunken", "buried", "forgotten",
 
-	// mundane (funny when combined with violence)
+	// mundane
 	"suburban", "municipal", "domestic", "regional", "seasonal",
 	"recreational", "optional", "complimentary", "gentle", "casual",
 	"partial", "modest", "routine", "standard", "basic",
