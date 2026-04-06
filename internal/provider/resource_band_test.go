@@ -4,22 +4,11 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/hashicorp/terraform-plugin-framework/providerserver"
-	"github.com/hashicorp/terraform-plugin-go/tfprotov5"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
-
-func protoV5ProviderFactories() map[string]func() (tfprotov5.ProviderServer, error) {
-	return map[string]func() (tfprotov5.ProviderServer, error){
-		"punk": providerserver.NewProtocol5WithError(New()),
-	}
-}
-
-// word matches a lowercase word (letters only, at least 2 chars).
-var word = `[a-z]{2,}`
 
 func TestAccPunkBandName_Defaults(t *testing.T) {
 	resource.UnitTest(t, resource.TestCase{
@@ -30,7 +19,7 @@ func TestAccPunkBandName_Defaults(t *testing.T) {
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("id"),
-						knownvalue.StringRegexp(regexp.MustCompile(`^`+word+`-`+word+`-`+word+`$`)),
+						knownvalue.StringRegexp(regexp.MustCompile(`^`+wordPattern+`-`+wordPattern+`-`+wordPattern+`$`)),
 					),
 					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("length"),
@@ -55,7 +44,7 @@ func TestAccPunkBandName_TwoWords(t *testing.T) {
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("id"),
-						knownvalue.StringRegexp(regexp.MustCompile(`^`+word+`-`+word+`$`)),
+						knownvalue.StringRegexp(regexp.MustCompile(`^`+wordPattern+`-`+wordPattern+`$`)),
 					),
 				},
 			},
@@ -72,7 +61,7 @@ func TestAccPunkBandName_CustomSeparator(t *testing.T) {
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("id"),
-						knownvalue.StringRegexp(regexp.MustCompile(`^`+word+`_`+word+`_`+word+`$`)),
+						knownvalue.StringRegexp(regexp.MustCompile(`^`+wordPattern+`_`+wordPattern+`_`+wordPattern+`$`)),
 					),
 				},
 			},
@@ -93,7 +82,7 @@ resource "punk_band" "test" {
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("id"),
-						knownvalue.StringRegexp(regexp.MustCompile(`^the-`+word+`-`+word+`$`)),
+						knownvalue.StringRegexp(regexp.MustCompile(`^the-`+wordPattern+`-`+wordPattern+`$`)),
 					),
 				},
 			},
@@ -110,7 +99,7 @@ func TestAccPunkBandName_SingleWord(t *testing.T) {
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("id"),
-						knownvalue.StringRegexp(regexp.MustCompile(`^`+word+`$`)),
+						knownvalue.StringRegexp(regexp.MustCompile(`^`+wordPattern+`$`)),
 					),
 				},
 			},
@@ -127,7 +116,7 @@ func TestAccPunkBandName_FourWords(t *testing.T) {
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("punk_band.test",
 						tfjsonpath.New("id"),
-						knownvalue.StringRegexp(regexp.MustCompile(`^`+word+`-`+word+`-`+word+`-`+word+`$`)),
+						knownvalue.StringRegexp(regexp.MustCompile(`^`+wordPattern+`-`+wordPattern+`-`+wordPattern+`-`+wordPattern+`$`)),
 					),
 				},
 			},

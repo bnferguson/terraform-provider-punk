@@ -20,6 +20,7 @@ func Generate(length int, separator string) string {
 
 	parts := make([]string, 0, length)
 
+	// range over negative is zero iterations (Go 1.22+)
 	for range length - 2 {
 		parts = append(parts, adverbs[rand.IntN(len(adverbs))])
 	}
