@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
@@ -11,6 +12,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
 	"github.com/bnferguson/terraform-provider-punk/internal/planmodifiers"
@@ -56,6 +58,9 @@ func (r *bandResource) Schema(_ context.Context, _ resource.SchemaRequest, resp 
 				Optional:    true,
 				Computed:    true,
 				Default:     int64default.StaticInt64(3),
+				Validators: []validator.Int64{
+					int64validator.AtLeast(1),
+				},
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.RequiresReplace(),
 				},
@@ -99,6 +104,7 @@ func (r *bandResource) Create(ctx context.Context, req resource.CreateRequest, r
 
 	name := punkname.Generate(length, separator)
 
+	// Empty string prefix is treated as "no prefix" — only prepend if non-empty.
 	if !plan.Prefix.IsNull() && plan.Prefix.ValueString() != "" {
 		name = fmt.Sprintf("%s%s%s", plan.Prefix.ValueString(), separator, name)
 	}

@@ -3,7 +3,6 @@ package planmodifiers
 import (
 	"context"
 
-	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -44,7 +43,7 @@ func (r requiresReplaceIfValuesNotNull) PlanModifyMap(ctx context.Context, req p
 			return
 		}
 
-		if !valuesEqual(stateVal, planVal) {
+		if !stateVal.Equal(planVal) {
 			resp.RequiresReplace = true
 			return
 		}
@@ -61,13 +60,4 @@ func (r requiresReplaceIfValuesNotNull) PlanModifyMap(ctx context.Context, req p
 			return
 		}
 	}
-}
-
-func valuesEqual(a, b attr.Value) bool {
-	aStr, aOk := a.(types.String)
-	bStr, bOk := b.(types.String)
-	if !aOk || !bOk {
-		return false
-	}
-	return aStr.Equal(bStr)
 }
